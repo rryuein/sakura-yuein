@@ -1,0 +1,27 @@
+<div class="typedjs">
+  <span id="description" ></span>
+  <span class="cursor1">|</span>
+</div>
+<script>
+  (function () {
+    function initTyped () {
+      var el = document.getElementById('description')
+      if (!el) return
+      el.innerHTML = ''                     // 每次重载都从空白开始
+      window.__typed = new Typed(el, {
+        strings: <%- JSON.stringify(theme.typed.sub) %>,
+        startDelay: <%= theme.typed.startDelay %>,
+        typeSpeed: <%= theme.typed.typeSpeed %>,
+        loop: <%= theme.typed.loop %>,
+        backSpeed: <%= theme.typed.backSpeed %>,
+        showCursor: <%= theme.typed.showCursor %>,
+        backDelay: <%= theme.typed.backDelay %>
+      })
+    }
+    /* 这段脚本在 #page 里，pjax 换页时会跟着重新执行；
+       用 jQuery ready 是为了等 footer 里的 typed.js 加载完再初始化。 */
+    $(function () {
+      initTyped()
+    })
+  })()
+</script>
