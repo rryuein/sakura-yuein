@@ -1032,7 +1032,6 @@ a:active {
     .pattern-attachment-img {
         height: 280px
     }
-
     .pattern-center h1.cat-title,
     .pattern-center h1.entry-title,
     .single-center .single-header h1.entry-title {
@@ -1883,10 +1882,9 @@ html.js .post-list-thumb:not(.post-list-show) {
 
 .entry-content ul {
     list-style: disc;
-    border: 1px dashed #e4e4e4;
+    border: 2px dashed #f9b0b0;
     padding: 15px 10px 13px 40px;
     color: #616161;
-    margin: 0px 10px 20px 10px;
     border-radius: 10px
 }
 
@@ -2035,7 +2033,7 @@ h1.entry-title {
     color: #797979;
     line-height: 33px;
     text-align:justify;
-    margin: 0px 25px 15px 25px;
+    margin: 10px 25px 20px 25px;
 }
 .entry-content hr {
     margin-top: 40px;
@@ -2355,13 +2353,6 @@ h1.page-title.mb- {
 
 @media(max-width:860px) {
     .post-squares .third {
-        width: 100%
-    }
-}
-
-@media(max-width:760px) {
-    .post-squares .half {
-        float: none;
         width: 100%
     }
 }
@@ -3848,7 +3839,9 @@ i.iconfont.down {
         margin: 0 !important
     }
 
-
+    #pagination{
+        margin:auto
+    }
 
     .links ul li {
         width: 100% !important
