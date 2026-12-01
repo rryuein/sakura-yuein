@@ -286,6 +286,7 @@ function addmouse(){
         var iframe=document.createElement("iframe");
         iframe.id="ifm";
         iframe.setAttribute("frameborder", "0");
+        iframe.setAttribute("scrolling", "no");
         iframe.src="https://cdn.abowman.com/widgets/hamster/hamster.html?up_bgColor=eeeeee&up_bodyColor=e6debe&up_earColor=d4c898&up_snoutColor=f7f4e9&up_eyeColor=000000&up_feetColor=d4c898&up_tailColor=e6debe&up_waterColor=e0efff&up_foodColor=cba920&up_wheelColor=ffffff&up_wheelOuterColor=ff4d4d&up_wheelCenterColor=e4eb2f&up_wheelSpokeColor=dedede";
         if(document.querySelector('.sideimg #hamster')!=null){
             document.querySelector('.sideimg #hamster').appendChild(iframe);

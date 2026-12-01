@@ -553,9 +553,6 @@ function timeSeriesReload (flag) {
 timeSeriesReload()
 
 var pjaxInit = function () {
-  add_upload_tips()
-  click_to_view_image()
-  original_emoji_click()
   $('p').remove('.head-copyright')
   try {
     code_highlight_style()
@@ -563,10 +560,8 @@ var pjaxInit = function () {
   lazyload()
   $('.iconflat').css('width', '50px').css('height', '50px')
   $('.openNav').css('height', '50px')
-  smileBoxToggle()
   timeSeriesReload()
   add_copyright()
-  console.log($('#myscript').text())
 }
 
 POWERMODE.colorful = true

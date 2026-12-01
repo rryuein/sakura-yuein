@@ -1,13 +1,27 @@
 <% if (pagination == 2){ %>
+  <%
+    /* 第 1 页判定：分页时 page.current 从 1 开始；没有分页时可能不存在 */
+    var isFirstPage = (typeof page.current === 'undefined' || page.current === 1)
+  %>
+  <% if (isFirstPage) { %>
+    <%
+      /* 置顶文章从“全站”取，而不是从 page.posts 取：
+         page.posts 只包含当前页的文章，置顶文章一旦日期较老、被分页挤到第 2 页，
+         就会从首页消失；而且它还会在第 2 页再以“置顶”身份出现一次。 */
+    %>
+    <% site.posts.filter(function(post){ return post.top }).sort('date', theme.homePageSortType).each(function(post, index){ %>
+      <%- partial('_widget/index-items', {index: index, post: post}) %>
+    <% }) %>
+  <% } %>
+  <%
+    /* 其余文章：当前页里所有非置顶文章，全部显示。
+       原来这里加了 .limit(theme.homeArticleShown)，在分页场景下会把第 1 页
+       多出来的文章直接丢掉（它们不会出现在第 2 页），第 2 页以后也会每页少显示几篇。 */
+  %>
   <% page.posts.each(function(post, index){ %>
-    <% if (post.top){ %>
+    <% if (!post.top) { %>
       <%- partial('_widget/index-items', {index: index, post: post}) %>
     <% } %>
-  <% }) %>
-  <% page.posts.sort('date', theme.homePageSortType).limit(theme.homeArticleShown).each(function(post, index){ %>
-    <% if (!post.top){ %>
-      <%- partial('_widget/index-items', {index: index, post: post}) %>
-    <% } %> 
   <% }) %>
 <% } else { %>
   <% page.posts.each(function(post, index){ %>

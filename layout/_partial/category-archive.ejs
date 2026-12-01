@@ -1,20 +1,31 @@
 <% if (pagination >= 2){ %>
-    <!-- 置顶文章 -->
-    <% page.posts.each(function(post, index){ %>
-      <% if (post.top){ %>
-        <%- partial('_widget/category-items', {index: index, post: post}) %>
-      <% } %>
+  <%
+    var isFirstPage = (typeof page.current === 'undefined' || page.current === 1)
+
+    /* 置顶文章要在这个分类/标签的“全部文章”里找：
+       page.posts 只是当前页，日期较老的置顶会被分页挤到后面页，首页就看不到了。 */
+    var pinnedSource = null
+    if (page.category) {
+      var cat = site.categories.findOne({ name: page.category })
+      if (cat) pinnedSource = cat.posts
+    } else if (page.tag) {
+      var tg = site.tags.findOne({ name: page.tag })
+      if (tg) pinnedSource = tg.posts
+    }
+    if (!pinnedSource) pinnedSource = page.posts
+  %>
+  <% if (isFirstPage) { %>
+    <% pinnedSource.filter(function(post){ return post.top }).sort('date', theme.homePageSortType).each(function(post, index){ %>
+      <%- partial('_widget/category-items', {index: index, post: post}) %>
     <% }) %>
-    <!-- 首页默认取最最新文章集 -->
-    <% page.posts.sort('date', theme.homePageSortType).limit(theme.homeArticleShown).each(function(post, index){ %>
-      <!-- 其余文章 -->
-      <% if (!post.top){ %>
-        <%- partial('_widget/category-items', {index: index, post: post}) %>
-      <% } %> 
-    <% }) %>
+  <% } %>
+  <% page.posts.each(function(post, index){ %>
+    <% if (!post.top) { %>
+      <%- partial('_widget/category-items', {index: index, post: post}) %>
+    <% } %>
+  <% }) %>
 <% } else { %>
   <% page.posts.each(function(post, index){ %>
     <%- partial('_widget/category-items', {index: index, post: post}) %>
   <% }) %>
 <% } %>
-
